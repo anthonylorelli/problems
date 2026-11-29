@@ -17,18 +17,24 @@ impl Solution {
             return false;
         }
 
-        let mut stack = Vec::with_capacity(bytes.len() / 2);
+        let half = bytes.len() / 2;
+        let mut stack = Vec::with_capacity(half);
         for &b in bytes {
-            match b {
-                b'(' => stack.push(b')'),
-                b'[' => stack.push(b']'),
-                b'{' => stack.push(b'}'),
+            let expected_close = match b {
+                b'(' => b')',
+                b'[' => b']',
+                b'{' => b'}',
                 _ => {
                     if stack.pop() != Some(b) {
                         return false;
                     }
+                    continue;
                 }
+            };
+            if stack.len() == half {
+                return false;
             }
+            stack.push(expected_close);
         }
 
         stack.is_empty()
@@ -64,6 +70,7 @@ mod tests {
         check("(", false);
         check(")", false);
         check("(((", false);
+        check("((((", false);
         check(")))", false);
         check("((({[]})))", true);
     }

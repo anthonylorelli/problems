@@ -1,15 +1,15 @@
 // 0017. Letter Combinations of a Phone Number
 // Problem definition: https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 
-const KEYPAD: [&[u8]; 8] = [
-    b"abc",  // 2
-    b"def",  // 3
-    b"ghi",  // 4
-    b"jkl",  // 5
-    b"mno",  // 6
-    b"pqrs", // 7
-    b"tuv",  // 8
-    b"wxyz", // 9
+const KEYPAD: [&str; 8] = [
+    "abc",  // 2
+    "def",  // 3
+    "ghi",  // 4
+    "jkl",  // 5
+    "mno",  // 6
+    "pqrs", // 7
+    "tuv",  // 8
+    "wxyz", // 9
 ];
 
 pub struct Solution;
@@ -20,7 +20,7 @@ impl Solution {
     /// - Space Complexity: O(n) auxiliary (reusable buffer + call stack, excluding output)
     ///
     /// Computes the exact number of combinations up front to avoid reallocating
-    /// the output vector, then builds each string using a single reusable byte buffer.
+    /// the output vector, then builds each string using a single reusable string buffer.
     pub fn letter_combinations(digits: String) -> Vec<String> {
         let digits = digits.as_bytes();
         if digits.is_empty() {
@@ -33,18 +33,18 @@ impl Solution {
             .product();
 
         let mut result = Vec::with_capacity(total);
-        let mut current = Vec::with_capacity(digits.len());
+        let mut current = String::with_capacity(digits.len());
         Self::backtrack(digits, 0, &mut current, &mut result);
         result
     }
 
-    fn backtrack(digits: &[u8], idx: usize, current: &mut Vec<u8>, result: &mut Vec<String>) {
+    fn backtrack(digits: &[u8], idx: usize, current: &mut String, result: &mut Vec<String>) {
         if idx == digits.len() {
-            result.push(String::from_utf8(current.clone()).unwrap());
+            result.push(current.clone());
             return;
         }
 
-        for &ch in KEYPAD[(digits[idx] - b'2') as usize] {
+        for ch in KEYPAD[(digits[idx] - b'2') as usize].chars() {
             current.push(ch);
             Self::backtrack(digits, idx + 1, current, result);
             current.pop();
