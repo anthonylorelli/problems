@@ -4,7 +4,7 @@
 pub struct Solution;
 
 impl Solution {
-    /// Backtracking (DFS) with a single reusable byte buffer.
+    /// Backtracking (DFS) with a single reusable string buffer.
     /// - Time Complexity: O(4^n / sqrt(n)) (n-th Catalan number of strings, each of length 2n)
     /// - Space Complexity: O(n) auxiliary (buffer + call stack, excluding output)
     ///
@@ -14,25 +14,25 @@ impl Solution {
     pub fn generate_parenthesis(n: i32) -> Vec<String> {
         let n = n.max(0) as usize;
         let mut result = Vec::new();
-        let mut current = Vec::with_capacity(n * 2);
+        let mut current = String::with_capacity(n * 2);
         Self::backtrack(n, 0, &mut current, &mut result);
         result
     }
 
-    fn backtrack(to_open: usize, to_close: usize, current: &mut Vec<u8>, result: &mut Vec<String>) {
+    fn backtrack(to_open: usize, to_close: usize, current: &mut String, result: &mut Vec<String>) {
         if to_open == 0 && to_close == 0 {
-            result.push(String::from_utf8(current.clone()).unwrap());
+            result.push(current.clone());
             return;
         }
 
         if to_open > 0 {
-            current.push(b'(');
+            current.push('(');
             Self::backtrack(to_open - 1, to_close + 1, current, result);
             current.pop();
         }
 
         if to_close > 0 {
-            current.push(b')');
+            current.push(')');
             Self::backtrack(to_open, to_close - 1, current, result);
             current.pop();
         }
